@@ -1,0 +1,39 @@
+{<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学園祭イベント案内</title>
+</head>
+<body>
+  <main>
+    <h1>学園祭イベント案内</h1>
+    <h2 id="event-name">読み込み中…</h2>
+    <p id="event-start"></p>
+  </main>
+
+  <script>
+    async function showEvent() {
+      const eventName = document.getElementById("event-name");
+      const eventStart = document.getElementById("event-start");
+
+      try {
+        const response = await fetch("./event.json");
+
+        if (!response.ok) {
+          throw new Error("イベントデータを取得できませんでした");
+        }
+
+        const event = await response.json();
+        eventName.textContent = event.name;
+        eventStart.textContent = `開始時刻：${event.start}`;
+      } catch (error) {
+        eventName.textContent = "イベント情報を読み込めませんでした";
+        console.error(error);
+      }
+    }
+
+    showEvent();
+  </script>
+</body>
+</html>
